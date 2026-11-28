@@ -54,6 +54,9 @@ dependencies {
     // ===== Monitoring =====
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
 
+    // ===== AWS S3 =====
+    implementation platform('software.amazon.awssdk:bom:2.59.11')
+    implementation 'software.amazon.awssdk:s3'
 
 	// ===== Templates =====
     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
