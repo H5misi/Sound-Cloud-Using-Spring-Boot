@@ -7,6 +7,12 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
+# Claude Code agent docs (local only)
+CLAUDE.md
+docs/development-approach.md
+docs/roadmap.md
+docs/spec/
+
 ### STS ###
 .apt_generated
 .classpath
