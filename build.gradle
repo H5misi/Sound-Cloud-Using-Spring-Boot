@@ -99,6 +99,23 @@ dependencies {
 
 }
 
+// Normal tests: everything EXCEPT tests tagged "integration"
+// (those need the internet, real AWS keys and the database).
 tasks.named('test') {
-	useJUnitPlatform()
+	useJUnitPlatform {
+		excludeTags 'integration'
+	}
+}
+
+// Integration tests only: run with ./gradlew integrationTest
+tasks.register('integrationTest', Test) {
+	description = 'Runs tests tagged "integration" against the real S3 bucket and database.'
+	group = 'verification'
+	// Same compiled test classes and libraries as the normal test task.
+	testClassesDirs = sourceSets.test.output.classesDirs
+	classpath = sourceSets.test.runtimeClasspath
+	useJUnitPlatform {
+		includeTags 'integration'
+	}
+	shouldRunAfter tasks.named('test')
 }
